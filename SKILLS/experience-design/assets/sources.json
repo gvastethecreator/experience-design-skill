@@ -470,6 +470,56 @@
       "checked_on": "2026-09-05",
       "publication": null,
       "scope_note": "SKILL.md format and local resources; client compatibility must be verified."
+    },
+    {
+      "id": "MU-SUS",
+      "title": "Measuring Usability with the System Usability Scale (SUS)",
+      "url": "https://measuringu.com/sus/",
+      "kind": "practice",
+      "review": "selected-text",
+      "checked_on": "2026-11-17",
+      "publication": "2011-02",
+      "scope_note": "Scoring procedure and a mean of 68 across 500 studies; a percentile benchmark, not a percentage or a pass mark."
+    },
+    {
+      "id": "MU-SEQ",
+      "title": "10 Things To Know About The Single Ease Question (SEQ)",
+      "url": "https://measuringu.com/seq10/",
+      "kind": "practice",
+      "review": "selected-text",
+      "checked_on": "2026-11-17",
+      "publication": "2012-10",
+      "scope_note": "Wording, 7-point scale, and an average near 5.5 (updated 2019); a task-level perceived-difficulty signal, not task success."
+    },
+    {
+      "id": "MU-WALD",
+      "title": "Confidence Interval Calculator for a Completion Rate",
+      "url": "https://measuringu.com/wald/",
+      "kind": "practice",
+      "review": "selected-text",
+      "checked_on": "2026-11-17",
+      "publication": "2005-10",
+      "scope_note": "Adjusted-Wald interval for completion rates below about 150 participants; reports uncertainty, not population prevalence of a cause."
+    },
+    {
+      "id": "MU-TIMES",
+      "title": "Average Task Times in Usability Tests: What to Report?",
+      "url": "https://measuringu.com/average-times/",
+      "kind": "practice",
+      "review": "selected-text",
+      "checked_on": "2026-11-17",
+      "publication": "2010-04",
+      "scope_note": "Geometric mean for task-time samples under 25; median for larger samples. Applies to successful-task times from comparable tasks."
+    },
+    {
+      "id": "NN-FIVE",
+      "title": "Why You Only Need to Test with 5 Users",
+      "url": "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/",
+      "kind": "practice",
+      "review": "selected-text",
+      "checked_on": "2026-11-17",
+      "publication": "2000-03",
+      "scope_note": "Problem-discovery model N(1-(1-L)^n) with L=31% averaged across projects; holds only for comparable users doing similar tasks, and for iterative qualitative rounds."
     }
   ]
 }

@@ -12,6 +12,20 @@ Use RES-HEART to guide the choice, not to force measuring all its dimensions. Ou
 
 Prefer outcome metrics: correct task, errors, help, justified abandonment, recovery, time to value, and perceived effort. Return or conversion can be relevant, but they must not reward compulsion, hidden costs, or defective consent. Fewer clicks is not success if errors increase.
 
+## Small-sample instruments
+
+Use these when a study runs with real participants. Report the raw counts next to every derived number.
+
+| Measure | How to compute | Read it as | Source |
+|---|---|---|---|
+| Completion rate | Adjusted-Wald interval: `p̂ = (x + z²/2) / (n + z²)` with `z = 1.96` for 95%, then the Wald interval around `p̂`. Use it below about 150 participants; 0/n and n/n need a one-sided interval | "7 of 8 completed (95% CI about 51–100%)" says more than "88%" | MU-WALD |
+| Task time | Geometric mean of successful attempts (mean of `ln t`, then `exp`) below 25 participants; median above | Skewed times make the arithmetic mean overstate the typical user | MU-TIMES |
+| Perceived ease per task | SEQ: "Overall, how difficult or easy was the task to complete?" on a 7-point scale right after each attempt; ask why for scores under 5 | Averages sit near 5.5; compare tasks or versions, not against an absolute pass mark | MU-SEQ |
+| Perceived usability per product | SUS: 10 items, 5 points. Odd items `response − 1`, even items `5 − response`, sum × 2.5 → 0–100 | 68 is the cross-study mean (a percentile benchmark, not 68%); a score is not a task-success measure | MU-SUS |
+| Problem discovery | Expected share found with `n` users: `1 − (1 − L)ⁿ`; `L = 0.31` was a cross-project average, giving about 85% at 5 users | Only for comparable users doing similar tasks; run 3–5 per distinct user group per round and iterate. It never estimates how many users hit a problem | NN-FIVE |
+
+Without real participants, these instruments stay planned in the protocol; agent walkthroughs do not produce SEQ, SUS, or completion rates.
+
 ## Comparison protocol
 
 Fix the question, population, unit of analysis, baseline, variants, method, primary variable, guardrails, and decision criterion before observing results. Keep the task and data equivalent. Counterbalance the order when learning matters. Record exclusions, failures, help, and device conditions.

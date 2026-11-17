@@ -71,7 +71,7 @@ An interactive prototype shows the consequence of an action and distinguishes re
 
 ### 5. Check the claim
 
-At the batch boundary, choose the smallest test that observes the changed risk. Code proves implementation; a browser proves interaction; a render proves appearance; participants or relevant analytics can provide evidence of human use. Consult [validation-and-metrics.md](references/validation-and-metrics.md) to choose the method.
+At the batch boundary, choose the smallest test that observes the changed risk. Code proves implementation; a browser proves interaction; a render proves appearance; participants or relevant analytics can provide evidence of human use. Consult [validation-and-metrics.md](references/validation-and-metrics.md) to choose the method and to compute small-sample results (adjusted-Wald completion intervals, geometric-mean task times, SEQ, SUS, problem-discovery limits).
 
 Keep data, state, and environment comparable. Also test what could get worse. A measured improvement needs a baseline, sample, denominators, method, and source. A scanner does not certify WCAG; an agent simulating a user does not represent a population.
 
