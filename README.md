@@ -5,7 +5,7 @@ Agent Skill for UX research and journey design. It turns a usage problem into a 
 ## Quick start
 
 ```text
-npx skills add gvastethecreator/experience-design
+npx skills add gvastethecreator/experience-design-skill
 ```
 
 Copy `SKILLS/experience-design` into the skill directory your agent already loads. Modes: `assess`, `design`, `experiment`, `verify`, `apply`.
