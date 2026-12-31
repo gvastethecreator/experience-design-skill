@@ -1,0 +1,92 @@
+/* One journey: a line that falls where the task breaks, light screens along it, and a map that says what a result means. */
+:root{color-scheme:dark;--ink:#f3f3f0;--text:#cbcbc6;--sub:#9a9a94;--raise:#1b1b1a;--bad:#f0896a;--new:#e9bd72;--ease:cubic-bezier(.22,1,.36,1);--side:clamp(1.15rem,4vw,4.5rem)}
+*{box-sizing:border-box}
+html{font-size:clamp(16px,.3vw + 12.4px,19px);background:#111;-webkit-text-size-adjust:100%}
+body{margin:0 0 6rem;color:var(--text);font:400 1rem/1.5 "Instrument Sans","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+h1,h2,h3,p,ol,ul,dl,dd{margin:0}ol,ul{padding:0;list-style:none}
+h2{color:var(--ink);font-size:1.45rem;line-height:1.2;font-weight:600;letter-spacing:-.014em;text-wrap:balance}
+h3{color:var(--ink);font-size:1.02rem;line-height:1.3;font-weight:600;text-wrap:balance}
+b{color:var(--ink);font-weight:600}code{font:.88em ui-monospace,"Cascadia Mono",Consolas,monospace}
+:focus-visible{outline:2px solid var(--new);outline-offset:4px;border-radius:4px}
+header{padding:clamp(1.6rem,4vw,3.6rem) var(--side) 0}
+h1{font-size:1rem;font-weight:500;color:var(--sub);line-height:1.4}
+.answer{color:var(--ink);font-size:clamp(1.6rem,2.7vw,2.6rem);line-height:1.16;letter-spacing:-.02em;font-weight:500;max-width:32ch;margin-top:.7rem;text-wrap:balance}.answer b{color:var(--new);font-weight:500}
+section{padding:clamp(3rem,5vw,4.8rem) var(--side) 0}
+.about{max-width:62ch;margin-top:.45rem}
+.state{font-size:.86rem;font-weight:500;color:var(--sub)}
+.seen{color:var(--sub);font-size:.84rem;line-height:1.42}
+
+/* ---- path ---- */
+.film{overflow-x:auto;margin:1.2rem calc(-1*var(--side)) 0;padding:0 var(--side) .8rem;scrollbar-width:thin;scrollbar-color:#444 transparent}
+.film:focus-visible{outline-offset:-4px}
+.reel{min-width:calc(var(--n)*11.4rem);max-width:calc(var(--n)*25rem);position:relative}
+.line{position:relative;height:110px}
+.line svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.line path{fill:none;stroke:#8b8b85;stroke-width:2.5;stroke-linecap:round}
+.line i{position:absolute;width:15px;height:15px;border-radius:50%;translate:-50% -50%;background:var(--ink);box-shadow:0 0 0 6px #111}
+.line .slow{background:#8b8b85}.line :is(.stuck,.lost){background:var(--bad)}
+.line .lost{background:linear-gradient(45deg,#0000 41%,var(--bad) 41% 59%,#0000 59%),linear-gradient(-45deg,#0000 41%,var(--bad) 41% 59%,#111 59%);border-radius:0;width:21px;height:21px}
+.path ol{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:auto auto auto 1fr}
+.path li{padding:0 .8rem;display:grid;grid-row:1/-1;grid-template-rows:subgrid;gap:.5rem;align-content:start}
+.path li>*{align-self:start}.path li>.state{grid-row:1}.path li>h3{grid-row:2}.path li>.paper{grid-row:3;margin:.35rem 0}.path li>.told{grid-row:4;display:grid;gap:.4rem}
+.path li:is(.stuck,.lost)>.state{color:var(--bad)}
+
+/* A screen made of words: light, because it is the product and not the page. */
+.paper{background:#ecebe6;color:#2b2b28;border-radius:.55rem;padding:.85rem;display:grid;gap:.5rem;align-content:start;font-size:.86rem;line-height:1.35;width:100%;min-height:8.5rem}
+.paper b,.paper .name{color:#111}.paper .name{font-size:1.12em}
+.paper .row{display:flex;justify-content:space-between;gap:.8em}.paper .row span+span{color:#6d6d66;text-align:right}
+.paper .field{background:#fff;border-radius:.3rem;padding:.35em .6em}
+.paper .keys{display:flex;flex-wrap:wrap;gap:.35em}.paper .keys span{background:#33332f;color:#f6f5f1;border-radius:.35rem;padding:.35em .75em}
+.paper .pic{background:#d7d5cd;border-radius:.3rem;min-height:4em;display:grid;place-items:center;color:#5d5d56;text-align:center;padding:.4em}
+.paper .bad{background:#f3cfc3;color:#7c2413;border-radius:.3rem;padding:.4em .6em}
+.paper .bar i{display:block;height:.4em;border-radius:1em;margin-top:.35em;background:linear-gradient(#4b4b46 0 0) 0/var(--v) 100% no-repeat #cfcdc5}
+/* What the change adds is the only amber on the screen. */
+.paper .new{background:#f3d79f;color:#3b2a06;border-radius:.3rem;padding:.35em .6em}.paper .keys.new{background:none;padding:0}.paper .keys.new span{background:#c98a1f;color:#1b1202;font-weight:600}
+.paper .new :is(span,b){color:inherit}.paper .row.new span+span{color:#6b5220}
+
+/* ---- states: what is not solved comes first and larger ---- */
+.states ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:2.4rem 1.6rem;margin-top:1.5rem}
+.states li{display:grid;gap:.75rem;align-content:start}.states li>div:last-child{display:grid;gap:.25rem}
+.states .paper{min-height:10rem}
+.states .missing .state{color:var(--bad)}
+.states .unknown .paper,.states .unknown .paper.none{background:repeating-linear-gradient(135deg,#2a2a28 0 9px,#222220 9px 18px);color:var(--text)}
+.states .paper.none{background:#1f1f1e}.states .done .paper:not(.none){opacity:.5}
+
+/* ---- test ---- */
+.test{display:grid;grid-template-columns:minmax(17rem,1fr) minmax(0,1.5fr) minmax(12rem,.8fr);gap:2.2rem clamp(1.8rem,4vw,4.5rem);align-items:start}
+.ask{display:grid;gap:1.1rem}form{display:grid;gap:1rem}
+label{display:grid;grid-template-columns:minmax(0,1fr) 5.2rem;gap:.1rem 1rem;align-items:center;color:var(--ink);line-height:1.35}
+label em,small{font-style:normal;color:var(--sub);font-size:.86rem}label em{grid-column:1}label span{grid-column:1}label input{grid-column:2;grid-row:1/span 2}
+input{font:500 1.15rem/1 inherit;font-family:inherit;color:var(--ink);background:#262624;border:0;border-radius:.45rem;height:3rem;width:100%;text-align:center;font-variant-numeric:tabular-nums}
+input:hover{background:#30302d}
+.verdict{color:var(--ink);font-size:1.7rem;line-height:1.15;font-weight:600;letter-spacing:-.018em;margin-top:.5rem}
+.verdict:is([data-is=none],[data-is=wait]){color:var(--sub)}.verdict[data-is=keep]{color:var(--new)}.verdict:is([data-is=fix],[data-is=undo]){color:var(--bad)}
+.margin{color:var(--sub);font-size:.9rem;min-height:2.8em}
+.map{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.5rem .7rem;font-size:.86rem;color:var(--sub)}
+.ya{writing-mode:vertical-rl;rotate:180deg;justify-self:center;text-align:left}.xa{grid-column:2;text-align:right}
+.plot{position:relative;aspect-ratio:1.25}
+.z{position:absolute;padding:.8rem 1rem;font-weight:500;color:var(--sub);background-clip:content-box;transition:color .25s}
+.z::before{content:"";position:absolute;inset:2px;border-radius:.35rem;background:#1c1c1b;transition:background .25s}.z span{position:relative}
+.z.keep::before{background:#2b271f}.z.undo{display:grid;align-items:end}
+.z.on{color:#111}.z.on::before{background:var(--bad)}.z.keep.on::before{background:var(--new)}.z.near::before{background:#383835}.z.near{color:var(--ink)}
+.plot u{position:absolute;left:0;right:0;height:0;text-decoration:none;z-index:1}.plot u::before{content:"";position:absolute;inset:-1px 2px;background:repeating-linear-gradient(90deg,#77776f 0 5px,#0000 5px 11px)}
+.plot u span{position:absolute;right:.7rem;bottom:.25rem}
+.dot{position:absolute;width:18px;height:18px;border-radius:50%;background:var(--ink);translate:-50% -50%;z-index:2;box-shadow:0 0 0 4px #111;transition:left .5s var(--ease),top .5s var(--ease)}
+.dot s{position:absolute;background:var(--ink);opacity:.75;left:50%;top:50%;border-radius:2px;transition:width .5s var(--ease),height .5s var(--ease),translate .5s var(--ease)}
+.dot s:first-child{height:3px}.dot s:last-child{width:3px}
+.test dl{display:grid;gap:1.4rem}
+@media (max-width:76rem){.test{grid-template-columns:minmax(17rem,1fr) minmax(0,1.3fr)}.test dl{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.4rem 2.2rem}}
+dt{color:var(--sub);font-size:.86rem;margin-bottom:.15rem}
+
+@media (prefers-reduced-motion:no-preference){.seen-now .line{animation:draw 1.1s var(--ease)}
+@keyframes draw{from{clip-path:inset(-12px 100% -12px -12px)}to{clip-path:inset(-12px)}}}
+@media (prefers-reduced-motion:reduce){*,::before{transition:none!important}}
+/* On a phone the journey runs down, and the line becomes a dot beside each moment. */
+@media (max-width:46rem){
+.film{margin-top:1.4rem;overflow:visible}.reel{min-width:0;max-width:none}.line{display:none}
+.path ol{display:grid;grid-template-columns:none;grid-template-rows:none;gap:2.2rem}
+.path li{display:grid;grid-row:auto;grid-template-rows:none;padding:0 0 0 1.7rem;position:relative}.path li>:is(.state,h3,.paper,.told){grid-row:auto}
+.path li::before{content:"";position:absolute;left:.28rem;top:1.4rem;bottom:-2.6rem;width:2px;background:#4a4a46}.path li:last-child::before{display:none}
+.path li::after{content:"";position:absolute;left:0;top:.35rem;width:.68rem;height:.68rem;border-radius:50%;background:var(--ink)}.path li.slow::after{background:#8b8b85}.path li:is(.stuck,.lost)::after{background:var(--bad)}
+.paper{min-height:0}.test{gap:2rem;grid-template-columns:minmax(0,1fr)}.states .paper{min-height:0}}
+@media print{:root{color-scheme:light}html{background:#fff}body,h1,h2,h3,b,.answer{color:#111}.film{overflow:visible}}

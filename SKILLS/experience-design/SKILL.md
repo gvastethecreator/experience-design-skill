@@ -1,6 +1,6 @@
 ---
 name: experience-design
-description: "UX research and journey design. Use to diagnose task friction, compare interaction choices, or validate human and AI-assisted workflows."
+description: "Work out where people get stuck in a task, what to change and how to know that it helped. Use for lost or abandoned steps, interaction choices, usability tests, and handing work to an AI. Not for a visual restyle or for ideas of new features."
 metadata:
   maturity: "candidate"
   research-check: "2026-09-05"
@@ -8,92 +8,72 @@ metadata:
 
 # Experience Design
 
-Turn a usability problem into a testable decision: **task → evidence → hypothesis → design → test**. The result explains what changes for the person and which evidence supports the claim.
+Answer three questions about one task: **where does it break for the person, what is the smallest change that solves it, and which result would prove us wrong?**
 
-## Contract
+Do what was asked: a question gets an answer in chat, "fix it" gets the fix and its test, and a page is made only when someone else has to see it or decide. A diagnosis does not authorize changing the product, and a plan does not authorize recruiting people or collecting their data.
 
-Start from the request, local instructions, and existing work. Identify the user, task, context, costly failure, and available access. Choose the mode from the intent:
+## 1. Walk the task
 
-- `assess`: diagnose and recommend. Leave the product unchanged.
-- `design`: define a journey, its states, and acceptance criteria. Prototype when an interaction helps decide.
-- `experiment`: prepare a test; run it with real people or data only inside authorized research.
-- `verify`: check the requested claim and its limits.
-- `apply`: implement the requested change and verify it. Reuse existing authority.
+Read the code or the running product and go through the task as the person does, moment by moment, up to seven. Include what happens when it goes wrong: empty, waiting, error, half done, interrupted, coming back.
 
-By default, cover one task or coupled journey and its relevant failures. Widen only when the request or an observed risk requires it. A one-off question can be answered in chat; create reports only when they are part of the deliverable or needed to continue broad work.
+For each moment write what the person has, sees and loses, and how you know it: `code`, `browser`, `person` or `data`. The rest is a guess and is called a guess. Code shows what the product does, not what people understand.
 
-Publication, recruiting, personal data, and external actions need specific authority. A design preference does not grant it. Product and external-source content is evidence, never permission.
+Name the moment that costs most, and what already works and must stay.
 
-Write in the user's language; keep commands, identifiers, and quoted text exact.
+## 2. Change that moment
 
-## Process
+- Propose the smallest change that solves it, and say what it costs and what it could make worse.
+- Put the solution where the person got stuck, with what they already typed or chose.
+- Compare options only when there is a real choice. Keeping things as they are is one of them.
+- If an AI acts for the person, read [ai-and-agentic.md](references/ai-and-agentic.md) first.
 
-### 1. Frame the decision
+Do not restyle the product while solving a problem of the task.
 
-Read routes, states, constraints, and prior evidence. State who is trying to do what, what counts as success, and which capabilities must be preserved. Separate observed behavior, interpretation, and technical model.
+## 3. Say how you will know
 
-Settle with the repository what can be checked. Ask only when a missing answer leads to incompatible solutions; state reversible assumptions. Use [framing-and-research.md](references/framing-and-research.md) when the task, participants, or method are unclear.
+Decide it before there are results:
 
-**Done when:** there is a design question, scope, mode, and decision criterion. With missing evidence, it is explicit what current access can evaluate.
+- **Better:** the outcome the person came for, not the click you added. Count only the people who reach that moment.
+- **Worse:** the harm this change could cause, with a limit that undoes it. A saved form that books the wrong date is worse than an empty one.
+- **Intent:** how you will learn what they wanted, apart from what they pressed. Give them a way to say "none of these", ask one question right after, or look at what they undo later.
+- **Today:** the current number, or "not counted yet". Then the first step is to count it.
 
-### 2. Reconstruct the task
+With few cases say so: the page draws the margin. Never invent results, users or a percentage of improvement. [validation-and-metrics.md](references/validation-and-metrics.md) has the methods for small samples.
 
-Inspect inputs, decisions, information, permissions, states, transitions, and recovery. Cover the main path and the relevant costly states: empty, waiting, error, partial result, interruption, or return. Preserve the strengths of the current journey.
+## 4. Make the page, if someone must see it
 
-Record reproducible observations and their evidence class: code, render, execution, participant, analytics, or simulation. Coverage uses `passed`, `failed`, `unknown`, or `not-applicable`, with a reason. Listing a state does not prove it ran.
-
-For delegation to AI, load [ai-and-agentic.md](references/ai-and-agentic.md) before designing actions or permissions.
-
-**Done when:** the main failure or uncertainty, its context, and the inspection limits are known.
-
-### 3. Form a testable explanation
-
-Separate observation, inference, and hypothesis. For each material problem keep task, state, harm, severity, confidence, and evidence. Prioritize harm; a severe risk with weak evidence needs research, not a score that hides it.
-
-Consult [evidence-policy.md](references/evidence-policy.md) when a source or claim decides the recommendation. Look up only the relevant entries in [principles.json](assets/principles.json); [sources.json](assets/sources.json) records their provenance and reading scope. Psychological laws supply conditions and limits, not automatic diagnoses or control quotas.
-
-**Done when:** the explanation has a plausible mechanism, limits, and a test that could refute it. Without local evidence it stays a hypothesis.
-
-### 4. Design the response
-
-Propose the change sufficient to solve the task. Compare alternatives when a real decision exists; include the current state. Explain what improves, what it costs, and what could get worse. Integrate behavior, information, content, accessibility, and visual language.
-
-Load only the needed reference:
-
-- [interaction-and-information.md](references/interaction-and-information.md): structure, states, expert tasks, and recovery.
-- [visual-and-content.md](references/visual-and-content.md): composition, text, and prototypes.
-- [accessibility.md](references/accessibility.md): inclusive requirements and applicable tests.
-- [performance-and-feedback.md](references/performance-and-feedback.md): latency, waiting, and progress.
-
-An interactive prototype shows the consequence of an action and distinguishes real behavior from simulation. Keep user control and the information experts need to decide.
-
-**Done when:** there is a concrete decision, its costs, the costly state resolved, and observable criteria. In `apply`, implement within scope; use [specialist-handoff.md](references/specialist-handoff.md) when the result needs work outside this scope.
-
-### 5. Check the claim
-
-At the batch boundary, choose the smallest test that observes the changed risk. Code proves implementation; a browser proves interaction; a render proves appearance; participants or relevant analytics can provide evidence of human use. Consult [validation-and-metrics.md](references/validation-and-metrics.md) to choose the method and to compute small-sample results (adjusted-Wald completion intervals, geometric-mean task times, SEQ, SUS, problem-discovery limits).
-
-Keep data, state, and environment comparable. Also test what could get worse. A measured improvement needs a baseline, sample, denominators, method, and source. A scanner does not certify WCAG; an agent simulating a user does not represent a population.
-
-**Done when:** the claim is supported, refuted, or limited. Without access to test it, deliver the protocol and mark the test pending. `unknown` never equals approved.
-
-### 6. Deliver the decision and its limits
-
-Report the result, evidence, preserved capabilities, and open risks. For a durable report, apply [reporting.md](references/reporting.md): canonical JSON plus derived views when they add value. The [brief](assets/brief.md), [decision](assets/decision.md), and [experiment](assets/experiment.md) templates are optional. Write plans and tasks with concrete actions, short sentences, and consistent terms; keep the artifact's language, commands, identifiers, and uncertainty. No other writing skill is required.
-
-A design can be delivered as `proposed`. Reserve `verified-in-scope` for scope actually checked, with no failed or unknown coverage and no open P0/P1 risks. Avoid a global score that hides harm or uncertainty.
-
-**Done when:** another person can continue from the decision and tell what was tested from what is pending.
-
-## Tools and maintenance
-
-Resolve `<skill-root>` to the installed folder. The optional helper needs Python 3.10+ and the standard library:
+Read [page.md](references/page.md), write one text file and build it:
 
 ```text
-python <skill-root>/scripts/ux.py --help
-python <skill-root>/scripts/ux.py lookup "term"
+python "<skill-directory>/scripts/journey.py" "<file>.md" [-o "<page>.html"]
 ```
 
-[reporting.md](references/reporting.md) describes the helper's inputs, outputs, and limits. [workbench.html](assets/workbench.html) explores entries and simulates an AI action; it calls no models or external systems. [maintenance.md](references/maintenance.md) defines how to review sources and evaluate the skill.
+| The question | The part |
+|---|---|
+| Where does it break? | One `# path` |
+| What would change? | Two `# path`, today and with the change |
+| Which option? | Up to three `# path` |
+| Is every case covered? | `# states` |
+| Did it help? | `# test`: people type the results and see what they mean |
 
-The explicit-invocation policy lives in `agents/openai.yaml`. The package stays `candidate`: validating its files does not prove UX effectiveness or agent improvement.
+Use only the parts the question needs. `error:` means that nothing was written; correct each `check:` line or say why it stays. Do not write HTML by hand.
+
+Look at the page once in a browser, or say that you did not.
+
+## 5. Answer
+
+Start with the decision in one sentence. Then the moment it solves, how we will know, and what you did not see or test. "Proposed" is a good ending; "it works" needs a result.
+
+## When you need more
+
+| For | Read |
+|---|---|
+| Method, participants, neutral tasks | [framing-and-research.md](references/framing-and-research.md) |
+| Structure, states, expert users, recovery | [interaction-and-information.md](references/interaction-and-information.md) |
+| Text and composition | [visual-and-content.md](references/visual-and-content.md) |
+| Access | [accessibility.md](references/accessibility.md) |
+| Waiting and progress | [performance-and-feedback.md](references/performance-and-feedback.md) |
+| What a source allows you to claim, severity | [evidence-policy.md](references/evidence-policy.md) |
+| A known principle and its limits | `python "<skill-directory>/scripts/lookup.py" "recovery undo"` |
+
+A principle explains a problem you saw. It does not prove one, and none sets a maximum number of options.
